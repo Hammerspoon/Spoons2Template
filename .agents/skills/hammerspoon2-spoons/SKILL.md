@@ -32,7 +32,7 @@ The guide covers Spoons in general. On top of that, this repository's tooling ex
    - each action in `bindings`: a comment on it, or a `message`.
    Exports whose names start with `_`, or whose comment has `@private`, are left out of the docs.
 
-`Example.spoon2/init.js` follows all of these: copy it when starting a new Spoon.
+`Example.spoon2/init.js` follows all of these: copy it when starting a new Spoon. Most repositories delete it once they have Spoons of their own, so if it isn't here, use the template's copy at https://github.com/Hammerspoon/Spoons2Template/tree/main/Example.spoon2.
 
 The README's list of Spoons (between the `BEGIN SPOONS` and `END SPOONS` markers) and the docs site are generated from these comments and `spoon.json`. Never edit the generated part of the README by hand: change the Spoon and run `npm run readme`.
 
@@ -52,7 +52,7 @@ Run `npm run lint`, `npm run typecheck` and `npm run readme` after changing a Sp
 
 ## Making changes
 
-- **New Spoon**: copy `Example.spoon2` to `Name.spoon2`, set `name`, `author`, `version` (start at `1.0.0`) and `description` (one short line) in `spoon.json`, then rewrite `init.js`. Set `minimumHSVersion` only if the Spoon needs an API added in a particular Hammerspoon 2 release.
+- **New Spoon**: copy `Example.spoon2` (here, or from the template) to `Name.spoon2`, set `name`, `author`, `version` (start at `1.0.0`) and `description` (one short line) in `spoon.json`, then rewrite `init.js`. Set `minimumHSVersion` only if the Spoon needs an API added in a particular Hammerspoon 2 release.
 - **Changing a Spoon**: bump `version` in its `spoon.json` for any change users should receive: `hs.spoons.update()` only reinstalls a Spoon whose version has changed. Use Semantic Versioning.
 - **Settings** are read from the exported object each time they're used, never copied into variables, since users change them after the Spoon is loaded.
 - **Nothing starts at the top level of `init.js`**: timers, watchers, hotkeys and UI belong in `start()` or methods users call. The `spoon/no-top-level-side-effects` lint rule checks the common cases.

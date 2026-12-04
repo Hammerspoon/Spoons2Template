@@ -95,7 +95,7 @@ function checkRepository(root = ROOT) {
     const problems = []
 
     if (spoons.length === 0) {
-        problems.push({ level: "error", file: ".", message: "There are no Spoons: put each one in a *.spoon2 directory, at the top level or in Spoons/" })
+        problems.push({ level: "warning", file: ".", message: "There are no Spoons yet: put each one in a *.spoon2 directory, at the top level or in Spoons/" })
     }
 
     const byName = new Map()

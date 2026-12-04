@@ -17,7 +17,7 @@ If you haven't written a Spoon before, read the [Spoons guide](https://www.hamme
    - **Pages**: set **Source** to **GitHub Actions**, so the docs workflow can publish.
    - **Actions › General › Workflow permissions**: choose **Read and write permissions**, so the README workflow can commit the updated README.
    - **General**: add the `hammerspoon2-spoon` topic, so your repository shows up in the [list of Spoons on GitHub](https://github.com/topics/hammerspoon2-spoon).
-3. Copy `Example.spoon2` to `YourSpoon.spoon2`, change the `name` in its `spoon.json` to match, and write your Spoon. Delete `Example.spoon2` when you no longer need it.
+3. Copy `Example.spoon2` to `YourSpoon.spoon2`, change the `name` in its `spoon.json` to match, and write your Spoon. Delete `Example.spoon2` when you no longer need it: the tooling doesn't depend on it, and the original stays [in the template](https://github.com/Hammerspoon/Spoons2Template/tree/main/Example.spoon2).
 4. Replace everything above the list of Spoons in this README with your own introduction.
 
 ## Layout
