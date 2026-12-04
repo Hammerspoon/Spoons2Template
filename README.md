@@ -32,7 +32,7 @@ schema/spoon.schema.json A JSON schema for spoon.json, for your editor
 AGENTS.md                Instructions for AI coding agents
 ```
 
-Each Spoon's `init.js` starts with a `/** */` comment: a description of the Spoon, in Markdown, and an `@example` showing `hs.spoons.use()`. Each setting, hotkey action and method it exports has its own `/** */` comment. These become the README's list of Spoons and the docs' pages, so there's nothing else to keep up to date. Leave `source` out of the examples: the README and docs add this repository's. See [`Example.spoon2/init.js`](Example.spoon2/init.js) for how it all looks.
+Each Spoon's `init.js` starts with a `/** */` comment: a description of the Spoon, in Markdown, and an `@example` showing `hs.spoons.use()`. Each setting, hotkey action and method it exports has its own `/** */` comment. These become the README's list of Spoons and the docs' pages, so there's nothing else to keep up to date. The README shows a Spoon's description up to its first heading (`### ...`), so reference material can go below one, and only appear in the docs. Leave `source` out of the examples: the README and docs add this repository's. See [`Example.spoon2/init.js`](Example.spoon2/init.js) for how it all looks.
 
 ## Working on your Spoons
 
