@@ -102,6 +102,6 @@ hs.spoons.use("Example", {
 })
 ```
 
-[Documentation](http://www.hammerspoon.org/Spoon2Template/Example.html) · [Source](Example.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
+[Documentation](https://www.hammerspoon.org/Spoon2Template/Example.html) · [Source](Example.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
 
 <!-- END SPOONS -->
