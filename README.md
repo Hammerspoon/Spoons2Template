@@ -70,6 +70,8 @@ When you release a new version of a Spoon, update the `version` in its `spoon.js
 
 ## The Spoons
 
+📖 **[Read the documentation for all of these Spoons](https://www.hammerspoon.org/Spoons2Template/)**: every setting, hotkey action and method, with examples.
+
 | Spoon | Version | What it does |
 | --- | --- | --- |
 | [Example](#example) | 1.0.0 | Reminds you to take a break every so often. |
