@@ -38,7 +38,7 @@ function hammerspoonGlobals() {
 
 module.exports = [
     {
-        ignores: ["node_modules/", "_site/", "types/"],
+        ignores: ["node_modules/", "_site/", "types/", "tools/tests/fixtures/"],
     },
 
     // The Spoons

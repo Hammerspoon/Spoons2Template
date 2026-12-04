@@ -15,6 +15,9 @@ const { render, update } = require("../generate-readme")
 const plugin = require("../eslint-plugin-spoon")
 const { ROOT } = require("../lib/discover")
 
+// A copy of Example.spoon2, so the tests still work once you've deleted it
+const FIXTURES = path.join(__dirname, "fixtures")
+
 describe("extract", () => {
     test("parses JSDoc descriptions, tags and examples", () => {
         const doc = parseJSDoc("*\n * Does a thing.\n *\n * More.\n * @param {string} [who=\"you\"] - Who to greet\n * @returns {object} The Spoon\n * @example\n * hs.spoons.use(\"X\", {\n *     start: true,\n * })\n ")
@@ -25,7 +28,7 @@ describe("extract", () => {
     })
 
     test("finds settings, methods, bindings and default hotkeys in the example Spoon", () => {
-        const result = analyseSource(fs.readFileSync(path.join(ROOT, "Example.spoon2", "init.js"), "utf8"))
+        const result = analyseSource(fs.readFileSync(path.join(FIXTURES, "Example.spoon2", "init.js"), "utf8"))
         assert.deepEqual(result.problems, [])
         assert.ok(result.header.description)
         assert.equal(result.header.examples.length, 1)
@@ -127,7 +130,7 @@ describe("generate-readme", () => {
     })
 
     test("lists the example Spoon, with this repository in its example", () => {
-        const markdown = render({ slug: "someone/spoons", docs: "https://someone.github.io/spoons/" })
+        const markdown = render({ root: FIXTURES, slug: "someone/spoons", docs: "https://someone.github.io/spoons/" })
         assert.match(markdown, /\| \[Example\]\(#example\) \|/)
         assert.match(markdown, /source: "someone\/spoons"/)
         assert.match(markdown, /\(https:\/\/someone\.github\.io\/spoons\/Example\.html\)/)
