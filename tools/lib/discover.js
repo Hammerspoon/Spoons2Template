@@ -95,6 +95,8 @@ function docsURL(slug = repositorySlug()) {
             : `https://${owner.toLowerCase()}.github.io/${repo}/`
     }
     if (!url) return null
+    // GitHub Pages reports a custom domain's address as http:// even when it's served over HTTPS
+    url = url.replace(/^http:\/\//, "https://")
     return url.endsWith("/") ? url : `${url}/`
 }
 
