@@ -88,20 +88,20 @@ out the way this repository's README, docs and lint tooling expect.
 
 ```js
 hs.spoons.use("Example", {
-    source: "Hammerspoon/Spoon2Template",
+    source: "Hammerspoon/Spoons2Template",
     hotkeys: "default",
     start: true,
 })
 
 // or, configured:
 hs.spoons.use("Example", {
-    source: "Hammerspoon/Spoon2Template",
+    source: "Hammerspoon/Spoons2Template",
     config: { message: "Stand up and stretch!", interval: 45 },
     hotkeys: { remind: [["cmd", "alt", "ctrl"], "b"] },
     start: true,
 })
 ```
 
-[Documentation](https://www.hammerspoon.org/Spoon2Template/Example.html) · [Source](Example.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
+[Documentation](https://www.hammerspoon.org/Spoons2Template/Example.html) · [Source](Example.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
 
 <!-- END SPOONS -->
