@@ -81,7 +81,7 @@ When you release a new version of a Spoon, update the `version` in its `spoon.js
 
 ## The Spoons
 
-📖 **[Read the documentation for all of these Spoons](https://hammerspoon.github.io/Spoons2Template/)**: every setting, hotkey action and method, with examples.
+📖 **[Read the documentation for all of these Spoons](https://www.hammerspoon.org/Spoons2Template/)**: every setting, hotkey action and method, with examples.
 
 | Spoon | Version | What it does |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ hs.spoons.use("Example", {
 })
 ```
 
-[Documentation](https://hammerspoon.github.io/Spoons2Template/Example.html) · [Source](Example.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
+[Documentation](https://www.hammerspoon.org/Spoons2Template/Example.html) · [Source](Example.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
 
 ### TypeScriptExample
 
@@ -141,6 +141,6 @@ hs.spoons.use("TypeScriptExample", {
 })
 ```
 
-[Documentation](https://hammerspoon.github.io/Spoons2Template/TypeScriptExample.html) · [Source](TypeScriptExample.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
+[Documentation](https://www.hammerspoon.org/Spoons2Template/TypeScriptExample.html) · [Source](TypeScriptExample.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
 
 <!-- END SPOONS -->
