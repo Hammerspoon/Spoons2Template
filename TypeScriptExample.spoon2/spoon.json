@@ -1,0 +1,7 @@
+{
+    "name": "TypeScriptExample",
+    "author": "The Hammerspoon Team",
+    "version": "1.0.0",
+    "description": "Moves the focused window to half of its screen. Written in TypeScript.",
+    "minimumHSVersion": "1.0.0-beta.5"
+}

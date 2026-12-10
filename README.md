@@ -2,7 +2,8 @@
 
 A starting point for publishing your own [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2) Spoons on GitHub. It holds as many Spoons as you like, and comes with:
 
-- **An example Spoon**, [`Example.spoon2`](Example.spoon2), with settings, hotkey actions, `start()`, `stop()` and `shutdown()`, to copy and make your own.
+- **An example Spoon**, [`Example.spoon2`](Example.spoon2), with settings, hotkey actions, `start()`, `stop()` and `shutdown()`, to copy and make your own, and [`TypeScriptExample.spoon2`](TypeScriptExample.spoon2), if you'd rather write yours in TypeScript.
+- **Type declarations for your users**: each Spoon ships an `init.d.ts`, built from its code and comments, so people whose config is written in TypeScript get your Spoon's settings, methods and hotkey actions checked and autocompleted.
 - **Linting**: checks that each `spoon.json` is one Hammerspoon 2 will load, ESLint for the JavaScript, and rules that check each Spoon is structured the way Hammerspoon 2 expects. An optional type check against Hammerspoon 2's API catches misspelled functions.
 - **A generated README**: the list of Spoons below is written from the Spoons themselves, each time you push.
 - **Generated docs**: a page for each Spoon, with its settings, hotkey actions and methods, published to GitHub Pages.
@@ -26,6 +27,9 @@ If you haven't written a Spoon before, read the [Spoons guide](https://www.hamme
 YourSpoon.spoon2/        One directory per Spoon, at the top level or in Spoons/
   spoon.json             Its name, author, version and description
   init.js                Its code, starting with a /** */ comment that describes it
+  init.d.ts              Its type declarations, built by `npm run build`
+  init.ts                Its code instead, for a Spoon written in TypeScript (init.js is then
+                         built from it too)
 .github/workflows/       Lint, README and docs workflows
 tools/                   The scripts those workflows run
 schema/spoon.schema.json A JSON schema for spoon.json, for your editor
@@ -42,6 +46,7 @@ You'll need [Node.js](https://nodejs.org) 22 or later. Then, in this directory:
 npm install
 npm run lint        # Check spoon.json files and the JavaScript
 npm run typecheck   # Check the Spoons against Hammerspoon 2's API (downloads its types first)
+npm run build       # Build each Spoon's init.d.ts, and the init.js of Spoons written in TypeScript
 npm run readme      # Update the list of Spoons in README.md
 npm run docs        # Build the docs into _site/
 ```
@@ -56,13 +61,19 @@ hs.spoons.use("Example", {
 })
 ```
 
+Run `npm run build` after changing a Spoon, and commit what it builds: installing a Spoon copies its directory as it is, so its `init.d.ts` (and, for a Spoon written in TypeScript, its `init.js`) has to be in the repository. The Lint workflow fails if they're out of date.
+
+### Writing a Spoon in TypeScript
+
+Copy [`TypeScriptExample.spoon2`](TypeScriptExample.spoon2) instead of `Example.spoon2`. Its source is `init.ts`, which ends with `export = spoon` rather than setting `module.exports`, and `npm run build` compiles it, with strict type checking, to the `init.js` Hammerspoon 2 runs. Everything else is the same as for a Spoon written in JavaScript: the same `spoon.json`, `/** */` comments and conventions, which the README, docs and lint rules read from the compiled `init.js`. They don't see TypeScript's types, so the docs only show a setting's type when its default makes it clear. Edit `init.ts`, never `init.js`.
+
 When you release a new version of a Spoon, update the `version` in its `spoon.json`: that's how `hs.spoons.update()` knows there's something new. Tag your releases, so people can pin a version with `ref`.
 
 ## Workflows
 
 | Workflow | Runs on | What it does |
 | --- | --- | --- |
-| [Lint](.github/workflows/lint.yml) | Pull requests and pushes | Checks the `spoon.json` files and the JavaScript. The type check runs too, but only warns, since it can complain about code that's fine. |
+| [Lint](.github/workflows/lint.yml) | Pull requests and pushes | Checks the `spoon.json` files and the JavaScript, and that the files `npm run build` builds are up to date. The type check runs too, but only warns, since it can complain about code that's fine. |
 | [README](.github/workflows/readme.yml) | Pushes to `main` | Regenerates the list of Spoons below, and commits it if it's changed. |
 | [Docs](.github/workflows/docs.yml) | Pushes to `main` | Builds the docs and publishes them to GitHub Pages. |
 
@@ -70,11 +81,12 @@ When you release a new version of a Spoon, update the `version` in its `spoon.js
 
 ## The Spoons
 
-📖 **[Read the documentation for all of these Spoons](https://www.hammerspoon.org/Spoons2Template/)**: every setting, hotkey action and method, with examples.
+📖 **[Read the documentation for all of these Spoons](https://hammerspoon.github.io/Spoons2Template/)**: every setting, hotkey action and method, with examples.
 
 | Spoon | Version | What it does |
 | --- | --- | --- |
 | [Example](#example) | 1.0.0 | Reminds you to take a break every so often. |
+| [TypeScriptExample](#typescriptexample) | 1.0.0 | Moves the focused window to half of its screen. Written in TypeScript. |
 
 ### Example
 
@@ -104,6 +116,31 @@ hs.spoons.use("Example", {
 })
 ```
 
-[Documentation](https://www.hammerspoon.org/Spoons2Template/Example.html) · [Source](Example.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
+[Documentation](https://hammerspoon.github.io/Spoons2Template/Example.html) · [Source](Example.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
+
+### TypeScriptExample
+
+Moves the focused window to the left or right half of its screen, or makes it fill the screen.
+
+This is the template's example of a Spoon written in TypeScript. `init.ts` is its source, and
+`npm run build` compiles it to the `init.js` that Hammerspoon 2 runs, and writes the
+`init.d.ts` that gives configs written in TypeScript its types. Edit `init.ts`, never
+`init.js`, and run `npm run build` before you commit.
+
+```js
+hs.spoons.use("TypeScriptExample", {
+    source: "Hammerspoon/Spoons2Template",
+    hotkeys: "default",
+})
+
+// or, configured:
+hs.spoons.use("TypeScriptExample", {
+    source: "Hammerspoon/Spoons2Template",
+    config: { gap: 8, duration: 0 },
+    hotkeys: { left: [["cmd", "alt"], "left"], right: [["cmd", "alt"], "right"] },
+})
+```
+
+[Documentation](https://hammerspoon.github.io/Spoons2Template/TypeScriptExample.html) · [Source](TypeScriptExample.spoon2) · Needs Hammerspoon 2 1.0.0-beta.5 or later
 
 <!-- END SPOONS -->
