@@ -1,0 +1,41 @@
+name: Template updates
+
+# Checks once a week whether Hammerspoon/Spoons2Template, the template this repository was made
+# from, has released anything newer than the version in .github/spoons2-template.json. If it
+# has, it opens an issue listing the releases and the files they changed, with the commands to
+# take them, so you can decide which you want. It never changes anything else itself, and it
+# closes the issue once that version has caught up.
+#
+# GitHub stops running scheduled workflows in a public repository after 60 days without
+# activity: run it from the Actions tab, or re-enable it there, if you need to.
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: template-updates
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check for new releases of the template
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run template-updates -- --issue

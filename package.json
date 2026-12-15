@@ -17,6 +17,7 @@
     "typecheck": "node tools/fetch-types.js --if-missing && tsc -p tsconfig.json",
     "readme": "node tools/generate-readme.js",
     "docs": "node tools/generate-docs.js",
+    "template-updates": "node tools/check-template-updates.js",
     "test": "node --test \"tools/tests/*.test.js\""
   },
   "devDependencies": {
