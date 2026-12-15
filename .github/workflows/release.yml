@@ -1,0 +1,42 @@
+name: Release
+
+# Only does anything in the template, Hammerspoon/Spoons2Template, so a repository made from it
+# can delete this workflow.
+#
+# When a push to main changes the version in .github/spoons2-template.json, this drafts a
+# release with that version, with notes listing the pull requests since the last one. Edit
+# the notes to say what's changed for repositories made from the template, and whether they
+# should take it, then publish the release: that creates its tag, and those repositories'
+# Template updates workflow tells them about it.
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/spoons2-template.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Draft a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repository=$(jq -r .repository .github/spoons2-template.json)
+          if [ "${repository,,}" != "${GITHUB_REPOSITORY,,}" ]; then
+            echo "This isn't the template, $repository, so there's nothing to release"
+            exit 0
+          fi
+          tag="v$(jq -r .version .github/spoons2-template.json)"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag has already been released or drafted"
+            exit 0
+          fi
+          gh release create "$tag" --draft --title "$tag" --target "$GITHUB_SHA" --generate-notes
+          echo "Drafted $tag: edit its notes and publish it at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases"

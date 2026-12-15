@@ -15,6 +15,7 @@ const { render, update, summary } = require("../generate-readme")
 const plugin = require("../eslint-plugin-spoon")
 const { ROOT } = require("../lib/discover")
 const { registration, buildSpoon } = require("../build")
+const { readMarker, newerReleases, isUsuallyYours, renderIssue, TAG } = require("../check-template-updates")
 
 // A copy of Example.spoon2, so the tests still work once you've deleted it
 const FIXTURES = path.join(__dirname, "fixtures")
@@ -341,5 +342,68 @@ describe("eslint-plugin-spoon", () => {
             { code: `${header}/** Says hi. */\nfunction hi(who) {}\nmodule.exports = { hi }`, filename, errors: 1 },
             { code: `${header}module.exports = { bindings: { go() {} } }`, filename, errors: 1 },
         ],
+    })
+})
+
+describe("check-template-updates", () => {
+    test("reads the template's version from .github/spoons2-template.json", () => {
+        const marker = readMarker()
+        assert.match(marker.repository, /^[\w.-]+\/[\w.-]+$/)
+        assert.ok(require("semver").valid(marker.version))
+
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), "marker-"))
+        fs.mkdirSync(path.join(root, ".github"))
+        fs.writeFileSync(path.join(root, ".github", "spoons2-template.json"), JSON.stringify({ repository: "a/b", version: "one" }))
+        assert.throws(() => readMarker(root), /"version"/)
+        fs.rmSync(root, { recursive: true })
+    })
+
+    test("finds the published releases newer than a version, oldest first", () => {
+        const releases = [
+            { tag_name: "v1.2.0" },
+            { tag_name: "v1.0.0" },
+            { tag_name: "v1.3.0", draft: true },
+            { tag_name: "v1.1.0" },
+            { tag_name: "v2.0.0-beta.1", prerelease: true },
+            { tag_name: "nightly" },
+        ]
+        assert.deepEqual(newerReleases(releases, "1.0.0").map((r) => r.tag_name), ["v1.1.0", "v1.2.0"])
+        assert.deepEqual(newerReleases(releases, "1.2.0"), [])
+    })
+
+    test("describes the releases and the files they changed", () => {
+        assert.ok(isUsuallyYours("README.md"))
+        assert.ok(isUsuallyYours("Example.spoon2/init.js"))
+        assert.ok(isUsuallyYours("Spoons/Mine.spoon2/spoon.json"))
+        assert.ok(!isUsuallyYours("tools/build.js"))
+
+        const { title, body } = renderIssue({
+            repository: "Hammerspoon/Spoons2Template",
+            version: "1.0.0",
+            releases: [
+                { tag_name: "v1.1.0", body: "Faster builds.", published_at: "2026-12-01T10:00:00Z" },
+                { tag_name: "v1.2.0", name: "1.2.0: new lint rule" },
+            ],
+            files: [
+                { filename: "tools/build.js", status: "modified" },
+                { filename: "Example.spoon2/init.js", status: "modified" },
+                { filename: "tools/new.js", status: "added" },
+            ],
+            exists: (filename) => filename !== "Example.spoon2/init.js",
+        })
+        assert.equal(title, "Hammerspoon/Spoons2Template has updates: 1.0.0 → 1.2.0")
+        assert.ok(body.startsWith(TAG))
+        assert.match(body, /### \[v1\.1\.0\]\(https:\/\/github\.com\/Hammerspoon\/Spoons2Template\/releases\/tag\/v1\.1\.0\) \(2026-12-01\)\n\nFaster builds\./)
+        assert.match(body, /### \[1\.2\.0: new lint rule\]/)
+        assert.match(body, /_No release notes\._/)
+        assert.match(body, /- `tools\/build\.js` \(modified\)\n- `tools\/new\.js` \(added\)/)
+        assert.match(body, /- `Example\.spoon2\/init\.js` \(modified, not in this repository\)/)
+        assert.ok(body.indexOf("tools/new.js") < body.indexOf("Example.spoon2/init.js"))
+        assert.match(body, /git diff refs\/template-tags\/v1\.0\.0 refs\/template-tags\/v1\.2\.0 /)
+    })
+
+    test("says so when GitHub can't compare the versions", () => {
+        const { body } = renderIssue({ repository: "a/b", version: "1.0.0", releases: [{ tag_name: "v1.1.0" }], files: null })
+        assert.match(body, /couldn't compare v1\.0\.0 with v1\.1\.0/)
     })
 })
