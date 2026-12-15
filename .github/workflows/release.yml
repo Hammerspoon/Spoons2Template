@@ -1,7 +1,7 @@
 name: Release
 
-# Only does anything in the template, Hammerspoon/Spoons2Template, so a repository made from it
-# can delete this workflow.
+# Only for the template, Hammerspoon/Spoons2Template. In a repository made from it, the job is
+# always skipped, so you can delete this workflow, or leave it.
 #
 # When a push to main changes the version in .github/spoons2-template.json, this drafts a
 # release with that version, with notes listing the pull requests since the last one. Edit
@@ -20,6 +20,7 @@ permissions:
 
 jobs:
   draft:
+    if: github.repository == 'Hammerspoon/Spoons2Template'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,11 +29,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          repository=$(jq -r .repository .github/spoons2-template.json)
-          if [ "${repository,,}" != "${GITHUB_REPOSITORY,,}" ]; then
-            echo "This isn't the template, $repository, so there's nothing to release"
-            exit 0
-          fi
           tag="v$(jq -r .version .github/spoons2-template.json)"
           if gh release view "$tag" > /dev/null 2>&1; then
             echo "$tag has already been released or drafted"

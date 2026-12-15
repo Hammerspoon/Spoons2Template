@@ -19,7 +19,6 @@ If you haven't written a Spoon before, read the [Spoons guide](https://www.hamme
    - **Pages**: set **Source** to **GitHub Actions**, so the docs workflow can publish.
    - **Actions › General › Workflow permissions**: choose **Read and write permissions**, so the README workflow can commit the updated README.
    - **General**: add the `hammerspoon2-spoon` topic, so your repository shows up in the [list of Spoons on GitHub](https://github.com/topics/hammerspoon2-spoon).
-   - Delete `.github/workflows/release.yml`, which only the template uses.
 3. Copy `Example.spoon2` to `YourSpoon.spoon2`, change the `name` in its `spoon.json` to match, and write your Spoon. Delete `Example.spoon2` when you no longer need it: the tooling doesn't depend on it, and the original stays [in the template](https://github.com/Hammerspoon/Spoons2Template/tree/main/Example.spoon2).
 4. Replace everything above the list of Spoons in this README with your own introduction.
 
@@ -81,7 +80,7 @@ When you release a new version of a Spoon, update the `version` in its `spoon.js
 | [README](.github/workflows/readme.yml) | Pushes to `main` | Regenerates the list of Spoons below, and commits it if it's changed. |
 | [Docs](.github/workflows/docs.yml) | Pushes to `main` | Builds the docs and publishes them to GitHub Pages. |
 | [Template updates](.github/workflows/template-updates.yml) | Weekly | Opens an issue when the template has released something newer than the version you last took. See [Staying up to date](#staying-up-to-date-with-the-template). |
-| [Release](.github/workflows/release.yml) | Pushes to `main` | Only used by the template itself: drafts a release when its version changes. |
+| [Release](.github/workflows/release.yml) | Pushes to `main` | Only used by the template itself, to draft a release when its version changes. It's skipped in your repository, so you can delete it. |
 
 ## Staying up to date with the template
 
